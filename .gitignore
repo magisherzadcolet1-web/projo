@@ -1,0 +1,7 @@
+# Datos de las clases (se crean al usar projo)
+datos/
+# Propuestas de logo e imágenes de trabajo
+logo/
+# Cloudflare
+cloudflare/.wrangler/
+node_modules/

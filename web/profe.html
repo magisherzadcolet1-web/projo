@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es" class="KjjNpa_variable QZgaCq_variable FsJSiG_variable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8F2">
+<title>Dar clase · projo</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/extra.css">
+<link rel="stylesheet" href="/assets/live.css">
+</head>
+<body class="teach-page">
+<canvas id="sand" aria-hidden="true"></canvas>
+<div class="site">
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="Inicio de projo"><img src="/logo.png" width="30" height="30" alt=""><span>projo</span></a>
+    <a class="link-quiet" href="/teach.html">Cómo funciona</a>
+  </header>
+
+  <!-- 1. Crear o elegir una clase -->
+  <main class="doc rise" data-view="start">
+    <h1>Empieza una clase</h1>
+    <p class="muted">Ponle un nombre y te damos un código para tus alumnos. El código no cambia, así que sirve para todo el curso.</p>
+    <form class="new-class" data-new>
+      <label class="sr-only" for="nombre">Nombre de la clase</label>
+      <input class="input" id="nombre" name="nombre" maxlength="80" placeholder="Por ejemplo: Biología 2.º B" autocomplete="off" required>
+      <button class="btn btn-primary btn-lg" type="submit">Crear la clase</button>
+    </form>
+    <p class="join-msg" data-tone="error" data-start-msg hidden></p>
+    <section class="my-classes" data-mine hidden>
+      <h2>Tus clases</h2>
+      <ul class="class-list" data-list></ul>
+      <p class="muted note">Se guardan en este navegador. Si lo borras o cambias de ordenador, crea la clase de nuevo.</p>
+    </section>
+  </main>
+
+  <!-- 2. Panel de la clase -->
+  <main class="console" data-view="class" hidden>
+    <div class="console-head">
+      <div>
+        <a class="link-quiet back" href="/profe.html" data-back>&larr; Tus clases</a>
+        <h1 class="console-title" data-title></h1>
+      </div>
+      <p class="live-pill" data-live="false"><span class="live-dot"></span><span data-live-text>Sin emitir</span></p>
+    </div>
+
+    <div class="console-grid">
+      <section class="card share-card" aria-labelledby="share-title">
+        <h2 id="share-title" class="sr-only">Código para entrar</h2>
+        <p class="label">Tus alumnos entran con</p>
+        <p class="big-code code" data-code></p>
+        <div class="qr" data-qr aria-hidden="true"></div>
+        <p class="share-url"><span class="muted">o en</span> <a data-url target="_blank" rel="noopener"></a></p>
+        <select class="input share-pick" data-pick aria-label="Dirección para los móviles" hidden></select>
+        <p class="join-msg share-hint" data-tone="warn" data-hint hidden></p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-navy" data-project>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Mostrar en el proyector
+          </button>
+          <button type="button" class="btn" data-copy>Copiar enlace</button>
+        </div>
+      </section>
+
+      <section class="card controls" aria-labelledby="ctl-title">
+        <h2 id="ctl-title">Durante la clase</h2>
+
+        <div class="ctl" data-ctl="screen">
+          <div class="ctl-text">
+            <strong>Pantalla</strong>
+            <span class="muted" data-screen-status>Comparte la ventana de tus diapositivas. Cuando cambies de diapositiva, se envía sola.</span>
+          </div>
+          <button type="button" class="btn btn-primary" data-screen>Compartir pantalla</button>
+        </div>
+        <div class="screen-preview" data-preview hidden>
+          <video muted playsinline data-video></video>
+          <div class="screen-actions">
+            <button type="button" class="btn" data-snap>Enviar esta diapositiva ya</button>
+            <label class="auto-toggle"><input type="checkbox" data-auto checked> Enviar sola al cambiar</label>
+          </div>
+        </div>
+
+        <div class="sent" data-sent hidden>
+          <p class="label">Ya enviadas <span class="sent-tip">· ¿se ha colado algo? Bórralo con la × y desaparece de todos los móviles</span></p>
+          <div class="sent-list" data-sent-list></div>
+        </div>
+
+        <div class="ctl" data-ctl="mic">
+          <div class="ctl-text">
+            <strong>Micro</strong>
+            <span class="muted" data-mic-status>Lo que digas aparece escrito en los móviles.</span>
+          </div>
+          <div class="mic-side">
+            <select class="input mic-lang" data-mic-lang aria-label="Idioma en el que hablas">
+              <option value="es-ES">Español</option>
+              <option value="ca-ES">Català</option>
+              <option value="en-US">English</option>
+              <option value="fr-FR">Français</option>
+              <option value="de-DE">Deutsch</option>
+              <option value="it-IT">Italiano</option>
+              <option value="pt-PT">Português</option>
+            </select>
+            <button type="button" class="btn btn-primary" data-mic>Activar el micro</button>
+          </div>
+        </div>
+        <div class="mic-meter" data-meter hidden><span></span></div>
+        <p class="mic-live" data-mic-live hidden></p>
+
+        <form class="note-form" data-note>
+          <label class="sr-only" for="nota">Escribir una frase</label>
+          <input class="input" id="nota" maxlength="2000" placeholder="O escribe una frase y pulsa Intro" autocomplete="off">
+          <button class="btn" type="submit">Enviar</button>
+        </form>
+
+        <div class="console-stats">
+          <p><strong class="tnum" data-viewers>0</strong> <span data-viewers-label>alumnos conectados</span></p>
+          <p><strong class="tnum" data-nslides>0</strong> <span>diapositivas</span></p>
+          <p><strong class="tnum" data-nlines>0</strong> <span>frases</span></p>
+        </div>
+
+        <div class="console-foot">
+          <a class="btn" data-student target="_blank" rel="noopener">Ver lo que ven los alumnos</a>
+          <button type="button" class="btn" data-end>Terminar la clase</button>
+        </div>
+        <p class="join-msg" data-tone="info" data-msg hidden></p>
+      </section>
+    </div>
+
+    <details class="danger-zone">
+      <summary>Más opciones</summary>
+      <div class="danger-body">
+        <form class="rename" data-rename>
+          <label for="renombrar">Cambiar el nombre</label>
+          <input class="input" id="renombrar" maxlength="80">
+          <button class="btn" type="submit">Guardar</button>
+        </form>
+        <button type="button" class="btn danger" data-delete>Borrar la clase y todo lo guardado</button>
+      </div>
+    </details>
+  </main>
+</div>
+
+<!-- Vista para el proyector -->
+<div class="projector" data-projector hidden>
+  <div class="projector-inner">
+    <img src="/logo.png" width="64" height="64" alt="">
+    <p class="projector-lead">Entra en la clase desde tu móvil</p>
+    <div class="projector-row">
+      <div class="qr qr-big" data-qr-big></div>
+      <div>
+        <p class="projector-label">Código</p>
+        <p class="projector-code code" data-code-big></p>
+        <p class="projector-url" data-url-big></p>
+      </div>
+    </div>
+    <button type="button" class="btn projector-close" data-project-close>Cerrar (Esc)</button>
+  </div>
+</div>
+
+<script src="/assets/config.js"></script>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/ui.js"></script>
+<script src="/assets/sand.js"></script>
+<script src="/assets/vendor/qrcode.js"></script>
+<script src="/assets/profe.js"></script>
+</body>
+</html>

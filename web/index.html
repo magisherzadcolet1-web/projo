@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" class="KjjNpa_variable QZgaCq_variable FsJSiG_variable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8F2">
+<title>projo · El proyector, en tu bolsillo</title>
+<meta name="description" content="Cada diapositiva y cada palabra de tu profe, en directo en tu móvil. Sin app y sin cuenta.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/extra.css">
+</head>
+<body>
+<canvas id="sand" aria-hidden="true"></canvas>
+<div class="site">
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="Inicio de projo"><img src="logo.png" width="30" height="30" alt=""><span>projo</span></a>
+    <a class="link-quiet" href="teach.html">Soy profe</a>
+  </header>
+
+  <main class="hero">
+    <div class="hero-text">
+      <h1 class="rise">Cada diapositiva.<br><span class="Hx0lNG_highlight">Cada palabra.</span></h1>
+      <p class="lead rise" style="animation-delay:80ms">Las diapositivas de tu profe y todo lo que dice, en directo en tu móvil. ¿Te has perdido algo? Vuelve atrás. Sin app y sin cuenta.</p>
+
+      <div class="join rise" style="animation-delay:160ms">
+        <button type="button" class="btn btn-primary btn-lg" data-scan><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Escanear el código QR</button>
+        <div class="scanner" data-open="false">
+          <video muted playsinline aria-label="Imagen de la cámara"></video>
+          <button type="button" class="btn" data-close>Cerrar la cámara</button>
+        </div>
+        <p class="join-label" aria-hidden="true">O escribe el código de la pantalla del profe</p>
+        <fieldset class="Hx0lNG_boxes">
+          <legend class="sr-only">Código de la clase, 6 caracteres. Entras en cuanto escribes el último.</legend>
+          <input class="Hx0lNG_box" data-active="true" aria-label="Carácter 1 de 6" autocapitalize="characters" autocorrect="off" autocomplete="one-time-code" spellcheck="false" enterkeyhint="next" maxlength="6">
+          <input class="Hx0lNG_box" aria-label="Carácter 2 de 6" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="next" maxlength="6">
+          <input class="Hx0lNG_box" aria-label="Carácter 3 de 6" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="next" maxlength="6">
+          <input class="Hx0lNG_box" aria-label="Carácter 4 de 6" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="next" maxlength="6">
+          <input class="Hx0lNG_box" aria-label="Carácter 5 de 6" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="next" maxlength="6">
+          <input class="Hx0lNG_box" aria-label="Carácter 6 de 6" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" maxlength="6">
+        </fieldset>
+        <div role="status" aria-live="polite" aria-atomic="true" class="Hx0lNG_status"></div>
+        <div class="recent" data-recent hidden>
+          <p class="join-label">Volver a una clase</p>
+          <div class="recent-list" data-recent-list></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="slides">
+        <span class="slide slide-back1"></span><span class="slide slide-back2"></span>
+        <span class="slide slide-front writing"><span class="live-dot"></span>
+          <span class="Hx0lNG_frontTitle">Biología celular</span>
+          <span class="line" style="width:70%"></span><span class="line" style="width:52%"></span>
+          <span class="Hx0lNG_wave"><span style="height:8px"></span><span style="height:16px"></span><span style="height:11px"></span><span style="height:14px"></span><span style="height:6px"></span></span>
+        </span>
+      </div>
+    </div>
+  </main>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">Cómo funciona</h2>
+    <ol class="steps">
+      <li><strong>Tu profe empieza la clase</strong><span>Comparte su pantalla y su micro. En el proyector aparecen un código y un QR.</span></li>
+      <li><strong>Tú entras</strong><span>Escaneas el QR o escribes el código. Y ya está.</span></li>
+      <li><strong>Sigues la clase</strong><span>Cada diapositiva nueva y lo que se va diciendo aparecen en tu móvil al momento.</span></li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <p>El código de tu clase no cambia. Con él puedes volver cuando quieras a repasar lo que se dijo.</p>
+    <nav>
+      <a href="teach.html">¿Das clase? Empieza una</a>
+      <a href="privacy.html">Privacidad</a>
+      <a data-repo href="#">Código abierto</a>
+    </nav>
+  </footer>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/join.js"></script>
+<script src="assets/sand.js"></script>
+<script src="assets/reveal.js"></script>
+</body>
+</html>

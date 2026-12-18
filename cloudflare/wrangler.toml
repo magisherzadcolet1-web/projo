@@ -1,0 +1,21 @@
+# projo en Cloudflare Workers (plan gratuito). Publicar: npx wrangler deploy
+name = "projo"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[assets]
+directory = "../web"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "CLASE"
+class_name = "Clase"
+
+[[durable_objects.bindings]]
+name = "LIMITE"
+class_name = "Limite"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Clase", "Limite"]

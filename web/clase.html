@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" class="KjjNpa_variable QZgaCq_variable FsJSiG_variable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F2">
+<title>Clase en directo · projo</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/extra.css">
+<link rel="stylesheet" href="/assets/live.css">
+</head>
+<body class="room-page">
+<canvas id="sand" aria-hidden="true"></canvas>
+<div class="site">
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="Inicio de projo"><img src="/logo.png" width="30" height="30" alt=""><span>projo</span></a>
+    <a class="link-quiet" href="/">Salir</a>
+  </header>
+
+  <main class="room" data-state="loading">
+    <div class="room-head">
+      <div>
+        <p class="room-code code" data-code></p>
+        <h1 class="room-title" data-title>Cargando la clase…</h1>
+      </div>
+      <p class="live-pill" data-live="false"><span class="live-dot"></span><span data-live-text>Conectando…</span></p>
+    </div>
+
+    <p class="join-msg room-alert" data-tone="warn" data-alert hidden></p>
+
+    <div class="room-grid">
+      <section class="stage-wrap" aria-label="Diapositivas">
+        <div class="stage card" data-stage>
+          <div class="stage-empty" data-empty>
+            <span class="stage-empty-icon" aria-hidden="true"></span>
+            <p><strong>Esperando la primera diapositiva</strong></p>
+            <p class="muted">Aparecerá aquí en cuanto el profe comparta su pantalla.</p>
+          </div>
+          <img class="stage-img" alt="" data-img hidden>
+          <button type="button" class="stage-full icon-btn" data-full aria-label="Ver en pantalla completa" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+        <div class="stage-bar">
+          <button type="button" class="icon-btn boxed" data-prev aria-label="Diapositiva anterior" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <p class="stage-count tnum" data-count aria-live="polite"></p>
+          <button type="button" class="icon-btn boxed" data-next aria-label="Diapositiva siguiente" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="btn btn-primary back-live" data-golive hidden><span class="live-dot"></span>Volver al directo</button>
+        </div>
+        <div class="strip" data-strip aria-label="Todas las diapositivas"></div>
+      </section>
+
+      <section class="talk card" aria-labelledby="talk-title">
+        <div class="talk-head">
+          <h2 id="talk-title">Lo que dice el profe</h2>
+          <button type="button" class="link-quiet talk-size" data-size aria-label="Cambiar el tamaño del texto">Aa</button>
+        </div>
+        <div class="talk-list" data-list tabindex="0" aria-live="off">
+          <p class="talk-empty muted" data-talk-empty>Cuando el profe hable, sus palabras irán apareciendo aquí.</p>
+        </div>
+        <p class="talk-interim" data-interim aria-hidden="true"></p>
+        <button type="button" class="btn to-end" data-toend hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Ir a lo último
+        </button>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="/assets/config.js"></script>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/ui.js"></script>
+<script src="/assets/sand.js"></script>
+<script src="/assets/clase.js"></script>
+</body>
+</html>
